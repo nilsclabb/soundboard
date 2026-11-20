@@ -138,7 +138,7 @@ final class NotchController {
     }
 
     private func handleKey(keyCode: UInt16, characters: String?, isCommand: Bool) -> Bool {
-        guard state == .open, panel.isKeyWindow, !(panel.firstResponder is NSText) else { return false }
+        guard state != .closed, panel.isKeyWindow, !(panel.firstResponder is NSText) else { return false }
         if isCommand {
             guard characters == "v" else { return false }
             pasteLink()
@@ -177,7 +177,8 @@ final class NotchController {
         }
         withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) { state = newState }
         panel.ignoresMouseEvents = newState == .closed
-        if newState == .open {
+        // Taking key on hover lets number keys play pads without opening the board.
+        if newState != .closed {
             panel.makeKey()
         } else if panel.isKeyWindow {
             // Re-ordering is the only way to hand key status back to the app the user was typing in.

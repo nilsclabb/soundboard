@@ -20,7 +20,7 @@ YouTube import needs `brew install yt-dlp ffmpeg`.
 
 - Hover the notch to preview, click to open the board.
 - Add sounds: drop audio files or a YouTube link on a pad, click an empty pad, or `⌘V` a copied link.
-- Play: click a pad or press `1`–`8`. `Space`/`Enter` stops all, `Esc` closes.
+- Play: click a pad or press `1`–`8`, with the board open or just hovered. `Space`/`Enter` stops all, `Esc` closes.
 - Drag a pad onto another to swap them.
 - `•••` on a pad: volume, trim, move to another preset, delete.
 - Presets: the row above the pads. `←`/`→` switches, `+` adds, right-click renames or deletes.
